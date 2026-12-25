@@ -24,8 +24,7 @@
   },
   "files": [
     "/*.js",
-    "docs/",
-    "CONTRIBUTING.md"
+    "!/crypto-js.js"
   ],
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",

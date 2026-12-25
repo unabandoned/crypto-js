@@ -107,13 +107,13 @@ test('AMD: modules define themselves with relative dependencies', () => {
     assert.deepEqual([...defined[0].deps], ['./core', './enc-base64', './md5', './evpkdf', './cipher-core']);
 });
 
-test('the npm tarball ships every module, the docs and nothing from the build tooling', () => {
+test('the npm tarball ships every module, without the crypto-js.js bundle that repeats them all', () => {
     const report = JSON.parse(
         execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: root, encoding: 'utf8' })
     );
     // npm 10 reports an array, npm 11+ an object keyed by package name.
     const pack = Array.isArray(report) ? report[0] : Object.values(report)[0];
     const files = pack.files.map((f) => f.path).sort();
-    const expected = [...outputs, 'LICENSE', 'README.md', 'CONTRIBUTING.md', 'package.json', 'docs/QuickStartGuide.wiki'].sort();
+    const expected = [...outputs.filter((f) => f !== 'crypto-js.js'), 'LICENSE', 'README.md', 'package.json'].sort();
     assert.deepEqual(files, expected);
 });
